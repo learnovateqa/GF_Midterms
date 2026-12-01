@@ -9,129 +9,231 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}</style>
 <style>
-/* Layout: one centred column like a printed test paper; part tabs A–F under a sticky timer bar;
-   pastel part colours match Ms. Maria's grammar decks and weekly quizzes. */
+/* Layout: a test paper on a desk. Start page = part cards + a sign-in card beside them (stacked on phones).
+   Exam = side panel (timer, parts, Finish) on wide screens; sticky timer + tabs + bottom bar on phones. */
 :root{
-  --bg:#ffffff; --fg:#1B2A4A; --muted:#5d6782; --line:#e3e6ee; --soft:#f6f7fb;
-  --pink:#F7E1E5; --pinkB:#E092AE; --blue:#DCEBFA; --blueB:#7FA9D6; --green:#DDF3E4; --greenB:#7CC497;
-  --peach:#FDE5D2; --peachB:#E7A57A; --lav:#E8E0F7; --lavB:#A894D6;
-  --ok:#17803D; --bad:#B0463C; --card:#ffffff; --pick:#1B2A4A; --pickfg:#ffffff;
-  --font:'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bg:#F6F7FB; --paper:#FFFFFF; --fg:#1B2A4A; --ink2:#46536E; --muted:#6B7590; --line:#E1E5EE; --soft:#F1F3F8;
+  --pink:#F7E1E5; --pinkB:#E092AE; --pinkD:#B8466F;
+  --blue:#DCEBFA; --blueB:#7FA9D6; --blueD:#2F6AA8;
+  --green:#DDF3E4; --greenB:#7CC497; --greenD:#2E8A52;
+  --peach:#FDE5D2; --peachB:#E7A57A; --peachD:#B4612A;
+  --lav:#E8E0F7; --lavB:#A894D6; --lavD:#6A52A8;
+  --ok:#17803D; --bad:#B0463C; --warn:#A14A0B; --pick:#1B2A4A; --pickfg:#FFFFFF;
+  --shadow:0 1px 2px rgba(27,42,74,.06),0 4px 14px rgba(27,42,74,.06);
+  --font:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#121a2c; --fg:#eef1f8; --muted:#a9b2c8; --line:#2b3654; --soft:#18223a;
-  --pink:#3a2a37; --pinkB:#b36f8a; --blue:#1f3150; --blueB:#6f99c8; --green:#1f3a2c; --greenB:#68b083;
-  --peach:#3d2c22; --peachB:#d08c62; --lav:#2c2647; --lavB:#9a87cf;
-  --ok:#7bd69b; --bad:#ff8a7a; --card:#18223a; --pick:#eef1f8; --pickfg:#121a2c; color-scheme:dark }}
+  --bg:#0F1628; --paper:#172036; --fg:#EEF1F8; --ink2:#C3CADB; --muted:#9AA4BD; --line:#2B3654; --soft:#1C2741;
+  --pink:#3A2534; --pinkB:#B36F8A; --pinkD:#FF9CC0; --blue:#1F3150; --blueB:#6F99C8; --blueD:#9CC4F0;
+  --green:#1D3A2B; --greenB:#68B083; --greenD:#8FDBAA; --peach:#3D2C22; --peachB:#D08C62; --peachD:#F4B88C;
+  --lav:#2C2647; --lavB:#9A87CF; --lavD:#C6B6F2; --ok:#7BD69B; --bad:#FF8A7A; --warn:#F2B27E; --pick:#EEF1F8; --pickfg:#0F1628;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#121a2c; --fg:#eef1f8; --muted:#a9b2c8; --line:#2b3654; --soft:#18223a;
-  --pink:#3a2a37; --pinkB:#b36f8a; --blue:#1f3150; --blueB:#6f99c8; --green:#1f3a2c; --greenB:#68b083;
-  --peach:#3d2c22; --peachB:#d08c62; --lav:#2c2647; --lavB:#9a87cf;
-  --ok:#7bd69b; --bad:#ff8a7a; --card:#18223a; --pick:#eef1f8; --pickfg:#121a2c; color-scheme:dark }
+  --bg:#0F1628; --paper:#172036; --fg:#EEF1F8; --ink2:#C3CADB; --muted:#9AA4BD; --line:#2B3654; --soft:#1C2741;
+  --pink:#3A2534; --pinkB:#B36F8A; --pinkD:#FF9CC0; --blue:#1F3150; --blueB:#6F99C8; --blueD:#9CC4F0;
+  --green:#1D3A2B; --greenB:#68B083; --greenD:#8FDBAA; --peach:#3D2C22; --peachB:#D08C62; --peachD:#F4B88C;
+  --lav:#2C2647; --lavB:#9A87CF; --lavD:#C6B6F2; --ok:#7BD69B; --bad:#FF8A7A; --warn:#F2B27E; --pick:#EEF1F8; --pickfg:#0F1628;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55}
 button,input,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
 p{margin:0}
 :focus-visible{outline:3px solid var(--blueB);outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.kicker{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.hero{background:var(--pink);border-bottom:1px solid var(--pinkB)}
-.hero .wrap{padding-block:24px 20px;display:grid;gap:10px}
-.hero h1{font-size:clamp(1.6rem,5.5vw,2.2rem)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:.8rem;font-weight:600;border-radius:8px;padding:4px 10px;border:1px solid}
-.c-blue{background:var(--blue);border-color:var(--blueB)} .c-lav{background:var(--lav);border-color:var(--lavB)} .c-green{background:var(--green);border-color:var(--greenB)}
-.c-peach{background:var(--peach);border-color:var(--peachB)} .c-pink{background:var(--pink);border-color:var(--pinkB)} .c-soft{background:var(--soft);border-color:var(--line)}
-main{padding-block:18px 120px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.panel h2{font-size:1.3rem}
-.rules{margin:0;padding-left:1.15rem;display:grid;gap:5px}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
-th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line)}
-td{padding:7px 8px;border-bottom:1px solid var(--line)}
-label.f{display:grid;gap:6px;font-weight:600;font-size:.9rem}
-input.txt,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:400}
-input.txt:focus,textarea:focus{outline:none;border-color:var(--lavB);box-shadow:0 0 0 3px var(--lav)}
-textarea{min-height:70px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:10px;padding:10px 18px;border:1.5px solid var(--fg);background:var(--pick);color:var(--pickfg);cursor:pointer;min-height:44px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pinkD)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:12px;padding:11px 20px;border:1.5px solid var(--pick);background:var(--pick);color:var(--pickfg);cursor:pointer;min-height:46px;transition:transform .12s}
 .btn.ghost{background:transparent;color:var(--fg)}
-.btn.sm{min-height:36px;padding:6px 12px;font-size:.88rem}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:.88rem}
+.btn.block{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-width:0}
+.card h2{font-size:1.25rem}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+input.txt,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:400}
+input.txt:focus,textarea:focus{outline:none;border-color:var(--lavB);box-shadow:0 0 0 3px var(--lav)}
+textarea{min-height:76px;resize:vertical}
 .err{color:var(--bad);font-size:.88rem;font-weight:600;min-height:1.2em}
+.small{font-size:.85rem;color:var(--muted)}
+/* part colours */
+.pA{--c:var(--blue);--cB:var(--blueB);--cD:var(--blueD)} .pB{--c:var(--lav);--cB:var(--lavB);--cD:var(--lavD)} .pC{--c:var(--green);--cB:var(--greenB);--cD:var(--greenD)}
+.pD{--c:var(--peach);--cB:var(--peachB);--cD:var(--peachD)} .pE{--c:var(--pink);--cB:var(--pinkB);--cD:var(--pinkD)} .pF{--c:var(--soft);--cB:var(--line);--cD:var(--ink2)}
 
-/* exam */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:grid;gap:8px;padding-block:10px}
-.top .row{display:flex;gap:10px;align-items:center}
-.top .row b{font-size:.95rem}
-.clock{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;border-radius:8px;padding:3px 12px;background:var(--soft);border:1px solid var(--line)}
-.clock.low{background:var(--peach);border-color:var(--peachB);color:var(--bad)}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-.tabs button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
-.tabs button.on{border-color:var(--fg);background:var(--fg);color:var(--bg)}
-.tabs button.full:not(.on){background:var(--green);border-color:var(--greenB)}
-.parthead{display:grid;gap:6px;padding:16px 18px;border-radius:14px;border:1px solid}
-.parthead h2{font-size:1.35rem}
-.qc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;min-width:0}
-.qc .qn{display:flex;gap:10px;align-items:baseline}
-.qc .qn b{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;flex:none;min-width:2.2em}
-.qc .qn span{font-weight:600}
+/* ---------- start ---------- */
+.hero{background:linear-gradient(135deg,var(--pink) 0%,var(--lav) 55%,var(--blue) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:clamp(26px,5vw,48px) clamp(24px,4vw,40px);display:grid;gap:14px}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);letter-spacing:-.01em}
+.hero h1 span{display:block;font-size:.5em;font-weight:600;color:var(--ink2);letter-spacing:0;margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.fact{background:var(--paper);border-radius:14px;padding:8px 14px;display:flex;gap:8px;align-items:baseline;box-shadow:var(--shadow)}
+.fact b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.fact span{font-size:.82rem;color:var(--muted);font-weight:500}
+.startgrid{display:grid;gap:20px;padding-block:24px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.startgrid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.signin{position:sticky;top:20px}}
+.partcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.pcard{background:var(--c);border:1px solid var(--cB);border-radius:16px;padding:14px 16px;display:grid;gap:2px;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.pcard .L{grid-row:span 3;width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center;font-weight:700;font-size:1.25rem;color:var(--cD)}
+.pcard b{font-size:1rem}
+.pcard .s{font-size:.8rem;color:var(--ink2)}
+.pcard .m{font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--lav);color:var(--lavD);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.note{background:var(--peach);border:1px solid var(--peachB);border-radius:12px;padding:10px 14px;font-size:.9rem}
+
+/* ---------- exam ---------- */
+.examgrid{display:grid;gap:20px;padding-block:18px 130px;grid-template-columns:minmax(0,1fr)}
+.side{display:none}
+@media(min-width:960px){
+  .examgrid{grid-template-columns:270px minmax(0,1fr);align-items:start;padding-bottom:48px}
+  .side{display:grid;gap:14px;position:sticky;top:16px}
+  .mtop,.mbar{display:none!important}
+}
+.side .card{padding:18px;gap:12px}
+.timer{display:grid;gap:2px;text-align:center;border-radius:14px;padding:12px;background:var(--soft)}
+.timer .clock{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.timer.low{background:var(--peach)} .timer.low .clock{color:var(--bad)}
+.plist{display:grid;gap:6px}
+.pl{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:center;text-align:left;border:1.5px solid transparent;background:none;border-radius:12px;padding:7px 8px;cursor:pointer}
+.pl.on{border-color:var(--cB);background:var(--c)}
+.pl .L{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:var(--c);border:1px solid var(--cB);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--cD)}
+.pl.on .L{background:var(--paper)}
+.pl .t{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .c{font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:span 2}
+.pl .bar{grid-column:2;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.pl .bar i{display:block;height:100%;background:var(--cD);border-radius:5px}
+.overall{display:grid;gap:4px;font-size:.84rem}
+.track{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--lavB);border-radius:8px;transition:width .25s}
+.mtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.mtop .wrap{display:grid;gap:8px;padding-block:10px}
+.mtop .row{display:flex;gap:10px;align-items:center;min-width:0}
+.mtop .row b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;border-radius:999px;padding:3px 12px;background:var(--soft);border:1px solid var(--line)}
+.pill.low{background:var(--peach);border-color:var(--peachB);color:var(--bad)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--cB);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.tabs button.on{background:var(--c);border-color:var(--cD)}
+.tabs button.full:not(.on)::after{content:" ✓";color:var(--ok)}
+.mbar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,30,60,.08);padding-bottom:env(safe-area-inset-bottom,0px);z-index:15}
+.mbar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
+.mbar .overall{flex:1;min-width:0}
+.paper{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.parthead{background:var(--c);border:1px solid var(--cB);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.parthead .kicker{color:var(--cD)}
+.parthead h2{font-size:clamp(1.35rem,4vw,1.7rem)}
+.parthead p{font-size:.9rem;color:var(--ink2)}
+.qc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:10px;min-width:0;box-shadow:var(--shadow);scroll-margin-top:130px}
+.qc.done{border-color:var(--cB)}
+.qn{display:flex;gap:12px;align-items:flex-start}
+.qn .num{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:var(--c);color:var(--cD);display:grid;place-items:center;font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums}
+.qn .txt{font-weight:600;font-size:1.02rem;padding-top:4px}
+.qhint{font-size:.78rem;color:var(--muted);margin-left:46px;margin-top:-6px}
+.ans{margin-left:46px;min-width:0}
+@media(max-width:520px){.ans,.qhint{margin-left:0}}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;line-height:1.35}
-.opt i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--fg);font-size:.78rem;font-weight:700;flex:none}
-.opt:hover{border-color:var(--lavB)}
-.opt[aria-checked="true"]{border-color:var(--fg);background:var(--lav)}
-.opt[aria-checked="true"] i{background:var(--pick);color:var(--pickfg)}
-.fillin{max-width:280px}
-.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 10px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;line-height:1.35;min-height:48px}
+.opt i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font-size:.78rem;font-weight:700;flex:none;color:var(--muted)}
+@media (hover:hover){.opt:hover{border-color:var(--cB);background:var(--soft)}.pl:hover{background:var(--soft)}.btn:hover{transform:translateY(-1px)}}
+.opt[aria-checked="true"]{border-color:var(--cD);background:var(--c)}
+.opt[aria-checked="true"] i{background:var(--cD);border-color:var(--cD);color:var(--paper)}
+.fillin{max-width:320px}
+.sortlist{display:grid;gap:6px}
+.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:8px 12px}
+.srow>span{font-weight:500}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.84rem;font-weight:600}
-.seg button[aria-pressed="true"]{background:var(--pick);color:var(--pickfg);border-color:var(--pick)}
-.line{min-height:48px;border:2px dashed var(--lavB);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px;cursor:pointer;font-size:.84rem;font-weight:600;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--cD);color:var(--paper);border-color:var(--cD)}
+.line{min-height:52px;border:2px dashed var(--cB);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--soft)}
 .line:empty::before{content:"Tap the words below in the right order";color:var(--muted);font-size:.85rem}
-.bank{display:flex;flex-wrap:wrap;gap:6px}
-.tile{border:1.5px solid var(--fg);background:var(--card);border-radius:8px;padding:5px 12px;cursor:pointer;font-weight:500}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile{border:1.5px solid var(--cD);background:var(--paper);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:500;min-height:38px}
 .tile.used{opacity:.25;cursor:default}
-.line .tile{background:var(--lav)}
+.line .tile{background:var(--c)}
 .endmark{font-weight:700;font-size:1.1rem}
-.nextp{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,30,60,.08);padding-bottom:env(safe-area-inset-bottom,0px);z-index:15}
-.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
-.prog{flex:1;min-width:0;display:grid;gap:4px;font-size:.84rem}
-.prog .track{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
-.prog .track i{display:block;height:100%;width:0;background:var(--lavB);border-radius:8px}
-.confirm{background:var(--peach);border:1px solid var(--peachB);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+.nextp{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+.confirm{background:var(--peach);border:1px solid var(--peachB);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
 
-/* results */
-.result{background:var(--green);border:1px solid var(--greenB);border-radius:16px;padding:22px;display:grid;gap:6px;text-align:center}
-.score{font-size:clamp(3rem,13vw,4.4rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.band{justify-self:center;font-weight:700;border-radius:999px;padding:3px 14px;background:var(--card);font-size:.9rem}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.84rem;color:var(--muted)}
-.shot{background:var(--peach);border:1px solid var(--peachB);border-radius:12px;padding:12px 16px;font-weight:600}
-.mailst{font-size:.88rem;font-weight:600}
+/* ---------- results ---------- */
+.resgrid{max-width:760px}
+.resgrid{padding-top:16px}
+.shotnote{background:var(--peach);border:1px solid var(--peachB);border-radius:14px;padding:10px 14px;font-size:.92rem;text-align:center}
+.shotcard{gap:14px;padding:20px;background:linear-gradient(160deg,var(--paper) 55%,var(--lav) 140%);border-width:2px;border-color:var(--lavB)}
+.sc-head{display:grid;gap:2px;text-align:center}
+.sc-head h1{font-size:clamp(1.4rem,5vw,1.9rem)}
+.sc-body{display:grid;gap:14px;align-items:center;grid-template-columns:104px minmax(0,1fr)}
+.shotcard .ring{width:104px;height:104px;justify-self:center}
+.shotcard .ring .mid b{font-size:1.6rem}
+.shotcard .ring .mid span{font-size:.78rem}
+.shotcard .ring .bg,.shotcard .ring .fg{stroke-width:16}
+.shotcard .ring .mid b small{font-size:.45em;color:var(--muted)}
+@media(min-width:620px){.sc-body{grid-template-columns:170px minmax(0,1fr)}.shotcard .ring{width:170px;height:170px}.shotcard .ring .mid b{font-size:2.4rem}.shotcard .ring .mid span{font-size:.85rem}}
+.sc-parts{display:grid;gap:6px}
+.sp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sp .L{grid-row:span 2;width:28px;height:28px;border-radius:8px;background:var(--c);border:1px solid var(--cB);color:var(--cD);display:grid;place-items:center;font-weight:700;font-size:.82rem}
+.sp .t{font-size:.88rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.sp .v{font-variant-numeric:tabular-nums;font-size:.95rem}
+.sp .track{grid-column:2 / 4;height:6px}
+.sp .track i{background:var(--cD)}
+.sp .note2{grid-column:2 / 4;font-size:.72rem;color:var(--muted);line-height:1.2}
+.sc-foot{display:grid;gap:6px;justify-items:center;text-align:center;border-top:1px dashed var(--line);padding-top:12px}
+.resgrid{display:grid;gap:20px;padding-block:24px 48px;grid-template-columns:minmax(0,1fr)}
+.top2{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.top2{grid-template-columns:320px minmax(0,1fr)}}
+.card{align-content:start}
+.scorecard{text-align:center;justify-items:center;align-content:center}
+.scorecard .band{align-self:center}
+.ring{position:relative;width:180px;height:180px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:var(--soft);stroke-width:14}
+.ring .fg{fill:none;stroke:var(--ok);stroke-width:14;stroke-linecap:round}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.ring .mid b{font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.ring .mid span{font-size:.85rem;color:var(--muted)}
+.band{font-weight:700;border-radius:999px;padding:4px 14px;background:var(--soft);font-size:.92rem}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.8rem;color:var(--muted)}
+.pbars{display:grid;gap:12px}
+.pbar{display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:center}
+.pbar .L{grid-row:span 2;width:34px;height:34px;border-radius:10px;background:var(--c);border:1px solid var(--cB);color:var(--cD);display:grid;place-items:center;font-weight:700}
+.pbar .t{font-weight:600;font-size:.92rem}
+.pbar .v{grid-row:span 2;font-weight:700;font-variant-numeric:tabular-nums}
+.pbar .track i{background:var(--cD)}
+.shot{background:var(--peach);border:1px solid var(--peachB);border-radius:14px;padding:12px 16px;font-weight:600}
+.mailst{font-size:.9rem;font-weight:600}
 .mailst.ok{color:var(--ok)} .mailst.no{color:var(--bad)}
-.key{display:grid;gap:8px}
+.keyhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:.9rem;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--bad)}
+details.kp{border:1px solid var(--cB);border-radius:14px;overflow:hidden;background:var(--paper)}
+details.kp>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--c);font-weight:600}
+details.kp>summary::-webkit-details-marker{display:none}
+details.kp>summary .v{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.9rem}
+details.kp>summary::after{content:"▾";transition:transform .2s;color:var(--cD)}
+details.kp[open]>summary::after{transform:rotate(180deg)}
+.key{display:grid;gap:8px;padding:12px}
 .krow{border:1px solid var(--line);border-left:5px solid var(--greenB);border-radius:10px;padding:10px 12px;display:grid;gap:3px;font-size:.92rem}
-.krow.x{border-left-color:var(--bad)}
+.krow.x{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 4%,var(--paper))}
 .krow .h{display:flex;gap:8px;align-items:baseline}
 .krow .h b{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.82rem;min-width:2.4em}
 .krow .mark{margin-left:auto;font-weight:700}
 .krow.x .mark{color:var(--bad)} .krow:not(.x) .mark{color:var(--ok)}
-.krow .ya{color:var(--muted)} .krow .ca{font-weight:600}
-.krow .why{font-size:.85rem;color:var(--muted)}
+.krow .ya{color:var(--muted)} .krow .ca{font-weight:600;color:var(--ok)}
+.krow .why{font-size:.85rem;color:var(--ink2)}
+.onlywrong .krow:not(.x){display:none}
 .wr{background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:3px;font-size:.92rem}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--pick);color:var(--pickfg);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:40;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--pick);color:var(--pickfg);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:40;max-width:90vw;text-align:center}
 footer{text-align:center;font-size:.8rem;color:var(--muted);padding-block:4px 22px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:#fff!important;color:#000!important;font-size:11pt}
-  .top,.bar,.noprint,footer,.toast{display:none!important}
-  .panel,.result,.krow,.qc{break-inside:avoid;box-shadow:none}
-  main{padding:0}
+  .noprint,.mtop,.mbar,.side,footer,.toast{display:none!important}
+  .card,.krow,details.kp{break-inside:avoid;box-shadow:none}
+  details.kp{display:block} details.kp>.key{display:grid!important}
+  .onlywrong .krow:not(.x){display:grid}
 }
 </style>
 </head>
@@ -141,11 +243,11 @@ footer{text-align:center;font-size:.8rem;color:var(--muted);padding-block:4px 22
 
 <script>
 "use strict";
-const CONFIG = { EMAIL_TO: "mariaeftongga@gmail.com", MINUTES: 90 };
-const PARTS = [{"id": "A", "t": "Nouns", "s": "Session 1A", "c": "blue", "qs": [{"t": "mc", "q": "Which word is a proper noun?", "o": ["city", "Doha", "river", "country"], "w": "Proper nouns name one special person, place or thing and start with a capital letter."}, {"t": "mc", "q": "What is the plural of “box”?", "o": ["boxs", "boxes", "boxies", "box"], "w": "Nouns ending in -x, -s, -sh, -ch add -es: boxes."}, {"t": "mc", "q": "What is the plural of “baby”?", "o": ["babys", "babyes", "babies", "baby’s"], "w": "Consonant + y → change y to i and add -es: babies."}, {"t": "mc", "q": "What is the plural of “man”?", "o": ["mans", "men", "mens", "man’s"], "w": "Irregular plural: man → men."}, {"t": "mc", "q": "What is the plural of “tooth”?", "o": ["tooths", "teeths", "teeth", "toothes"], "w": "Irregular plural: tooth → teeth."}, {"t": "mc", "q": "Which noun is uncountable?", "o": ["chair", "water", "apple", "pen"], "w": "We cannot count water as 1, 2, 3. We say some water or a glass of water."}, {"t": "mc", "q": "I need some ___ about the course.", "o": ["information", "informations", "an information", "a information"], "w": "Information is uncountable: no -s and no a/an."}, {"t": "mc", "q": "This is my ___ car. (I have one sister.)", "o": ["sisters", "sister’s", "sisters’", "sister"], "w": "One owner: add ’s → my sister’s car."}, {"t": "mc", "q": "The ___ uniforms are blue. (There are many nurses.)", "o": ["nurse’s", "nurses", "nurses’", "nurse"], "w": "Many owners ending in s: add ’ after s → nurses’."}, {"t": "mc", "q": "a ___ of students", "o": ["herd", "class", "bunch", "flock"], "w": "Collective noun: a class of students. (a herd of cows, a bunch of flowers, a flock of birds)"}, {"t": "mc", "q": "What is the female word for “waiter”?", "o": ["waitress", "waiteress", "woman waiters", "waitor"], "w": "waiter → waitress."}, {"t": "fill", "q": "One child, two ___.", "w": "Irregular plural: child → children."}, {"t": "sort", "q": "Sort each noun. Is it countable or uncountable?", "bins": ["Countable", "Uncountable"], "items": ["bottle", "rice", "money", "coin", "milk", "egg"], "w": "Countable: bottle, coin, egg (we can say one, two, three). Uncountable: rice, money, milk."}, {"t": "mc", "q": "What is the plural of “mother-in-law”?", "o": ["mother-in-laws", "mothers-in-law", "mothers-in-laws", "mother-ins-law"], "w": "In compound nouns like this, the main noun takes the -s: mothers-in-law."}]}, {"id": "B", "t": "Pronouns", "s": "Session 1B", "c": "lav", "qs": [{"t": "mc", "q": "___ is my teacher.", "o": ["She", "Her", "Hers", "Herself"], "w": "Subject pronoun before the verb: She is."}, {"t": "mc", "q": "Please help ___.", "o": ["we", "us", "our", "ours"], "w": "Object pronoun after a verb: help us."}, {"t": "mc", "q": "This book is ___.", "o": ["my", "me", "mine", "I"], "w": "Possessive pronoun with no noun after it: mine."}, {"t": "mc", "q": "Is this ___ phone?", "o": ["you", "yours", "your", "yourself"], "w": "Possessive adjective before a noun: your phone."}, {"t": "mc", "q": "They cleaned the room ___.", "o": ["theirselves", "themselves", "themself", "theirself"], "w": "Reflexive pronoun for they: themselves."}, {"t": "mc", "q": "I hurt ___ in the kitchen.", "o": ["me", "myself", "mine", "my"], "w": "The same person does and receives the action: myself."}, {"t": "mc", "q": "___ are my shoes. (They are here, near me.)", "o": ["This", "That", "These", "Those"], "w": "Plural and near: these."}, {"t": "mc", "q": "___ is that man? — He is my uncle.", "o": ["Who", "Whose", "Which", "What"], "w": "Who asks about a person."}, {"t": "mc", "q": "___ bag is this? — It’s Sara’s.", "o": ["Who", "Who’s", "Whose", "Which"], "w": "Whose asks about the owner. (Who’s = who is)"}, {"t": "mc", "q": "The man ___ works here is very kind.", "o": ["which", "who", "whose", "what"], "w": "Relative pronoun for people: who."}, {"t": "mc", "q": "Somebody ___ at the door.", "o": ["are", "is", "am", "be"], "w": "Somebody, everyone, nobody take a singular verb: is."}, {"t": "mc", "q": "Ali helps Omar, and Omar helps Ali. They help ___.", "o": ["themselves", "each other", "itself", "ourselves"], "w": "Two people doing the action to each other: each other."}, {"t": "fill", "q": "My brother and ___ went to the market. (I / me)", "w": "Test it alone: “I went to the market.” Subject pronoun: I."}, {"t": "sort", "q": "Sort each pronoun. Is it a subject pronoun or an object pronoun?", "bins": ["Subject", "Object"], "items": ["he", "them", "we", "her", "I", "us"], "w": "Subject: he, we, I (before the verb). Object: them, her, us (after the verb or a preposition)."}]}, {"id": "C", "t": "Adjectives", "s": "Session 2", "c": "green", "qs": [{"t": "mc", "q": "Doha is ___ than my home town.", "o": ["big", "bigger", "biggest", "more big"], "w": "Comparing two things: short adjective + -er + than. Big → bigger (double the g)."}, {"t": "mc", "q": "Today is the ___ day of the year.", "o": ["hot", "hotter", "hottest", "most hot"], "w": "Superlative: the + -est. Hot → hottest."}, {"t": "mc", "q": "My exam result was ___ than yours.", "o": ["gooder", "better", "best", "more good"], "w": "Irregular: good → better → best."}, {"t": "mc", "q": "She is the ___ student in the class.", "o": ["intelligentest", "more intelligent", "most intelligent", "intelligenter"], "w": "Long adjectives: the most + adjective."}, {"t": "mc", "q": "The film was very long. I was ___.", "o": ["boring", "bored", "bore", "boredly"], "w": "-ed adjectives describe how a person feels: bored."}, {"t": "mc", "q": "The film was very ___.", "o": ["bored", "boring", "bore", "boringly"], "w": "-ing adjectives describe the thing that causes the feeling: boring."}, {"t": "mc", "q": "She has a ___ bag.", "o": ["red big", "big red", "bigger red", "red bigger"], "w": "Order: size before colour → a big red bag."}, {"t": "mc", "q": "He bought a ___ car.", "o": ["white small beautiful", "small beautiful white", "beautiful small white", "white beautiful small"], "w": "Order: opinion → size → colour: beautiful small white."}, {"t": "mc", "q": "My bag is not as ___ as your bag.", "o": ["heavy", "heavier", "heaviest", "more heavy"], "w": "as + adjective + as uses the basic adjective: as heavy as."}, {"t": "mc", "q": "Which sentence is correct?", "o": ["He is a man tall.", "He is a tall man.", "He is tall a man.", "He tall is a man."], "w": "The adjective comes before the noun: a tall man."}, {"t": "mc", "q": "This is the ___ restaurant in town. The food is terrible.", "o": ["bad", "worse", "worst", "baddest"], "w": "Irregular: bad → worse → worst."}, {"t": "fill", "q": "Write the comparative form of “easy”.", "w": "Consonant + y → change y to i and add -er: easier."}, {"t": "fill", "q": "Write the superlative form of “far”.", "w": "Irregular: far → farther/further → farthest/furthest."}, {"t": "build", "q": "Put the words in order to make a sentence.", "words": ["My", "sister", "is", "older", "than", "me"], "end": ".", "w": "Subject + verb + comparative + than: My sister is older than me."}]}, {"id": "D", "t": "Determiners", "s": "Session 3", "c": "peach", "qs": [{"t": "mc", "q": "I have ___ umbrella.", "o": ["a", "an", "the", "some"], "w": "Use an before a vowel sound: an umbrella."}, {"t": "mc", "q": "She is ___ engineer.", "o": ["a", "an", "the", "–"], "w": "Jobs take a/an; engineer starts with a vowel sound: an engineer."}, {"t": "mc", "q": "___ sun is very hot today.", "o": ["A", "An", "The", "Some"], "w": "There is only one sun: the sun."}, {"t": "mc", "q": "I like ___ music. (music in general)", "o": ["the", "a", "an", "– (no article)"], "w": "No article for things in general: I like music."}, {"t": "mc", "q": "Is there ___ milk in the fridge?", "o": ["some", "any", "many", "a"], "w": "Questions and negatives usually take any."}, {"t": "mc", "q": "I have ___ friends in Qatar.", "o": ["some", "any", "much", "a"], "w": "Positive sentences usually take some."}, {"t": "mc", "q": "How ___ water do you drink every day?", "o": ["many", "much", "few", "a lot"], "w": "Uncountable nouns: how much."}, {"t": "mc", "q": "How ___ brothers do you have?", "o": ["much", "many", "little", "a lot"], "w": "Countable plural nouns: how many."}, {"t": "mc", "q": "I have ___ time. Let’s have a coffee.", "o": ["a few", "a little", "many", "few"], "w": "Uncountable (time): a little."}, {"t": "mc", "q": "There are only ___ apples left.", "o": ["a little", "much", "a few", "any"], "w": "Countable plural (apples): a few."}, {"t": "mc", "q": "___ student has a book.", "o": ["All", "Every", "Both", "Many"], "w": "Every + singular noun: every student."}, {"t": "mc", "q": "___ of my parents work. (my mother and my father)", "o": ["Both", "Every", "Each", "Either"], "w": "Two people together, positive: both."}, {"t": "mc", "q": "Look at ___ bird in the sky! (It is far away.)", "o": ["this", "these", "that", "those"], "w": "Singular and far: that."}, {"t": "sort", "q": "Sort each phrase. Does it use “many” or “much”?", "bins": ["many", "much"], "items": ["___ chairs", "___ sugar", "___ people", "___ money"], "w": "many + countable plural (chairs, people); much + uncountable (sugar, money)."}]}, {"id": "E", "t": "Verbs and tenses", "s": "Sessions 4–5", "c": "pink", "qs": [{"t": "mc", "q": "She ___ to work every day.", "o": ["go", "goes", "going", "gone"], "w": "Present simple with he/she/it: add -s/-es → goes."}, {"t": "mc", "q": "They ___ like coffee.", "o": ["doesn’t", "don’t", "not", "isn’t"], "w": "Present simple negative with they: don’t + verb."}, {"t": "mc", "q": "___ he speak Arabic?", "o": ["Do", "Does", "Is", "Are"], "w": "Present simple question with he/she/it: Does + verb."}, {"t": "mc", "q": "Look! It ___.", "o": ["rains", "is raining", "rained", "rain"], "w": "Happening now: present continuous (am/is/are + -ing)."}, {"t": "mc", "q": "I ___ dinner now. I can’t talk.", "o": ["cook", "cooked", "am cooking", "cooks"], "w": "“Now”: present continuous."}, {"t": "mc", "q": "We ___ to Dubai last year.", "o": ["go", "went", "gone", "goes"], "w": "“Last year”: past simple. Go → went (irregular)."}, {"t": "mc", "q": "She ___ the email yesterday.", "o": ["write", "wrote", "written", "writes"], "w": "Past simple of write: wrote."}, {"t": "mc", "q": "I ___ him at the party yesterday.", "o": ["didn’t saw", "not saw", "didn’t see", "don’t see"], "w": "Past simple negative: didn’t + base verb (see)."}, {"t": "mc", "q": "Did you ___ the film last night?", "o": ["watched", "watch", "watching", "watches"], "w": "Past simple question: Did + base verb."}, {"t": "mc", "q": "I ___ TV when you called me.", "o": ["was watching", "watched", "am watching", "watch"], "w": "Past continuous for an action in progress when another action happened."}, {"t": "mc", "q": "I ___ my homework already.", "o": ["finished", "have finished", "has finished", "finishing"], "w": "Present perfect with I: have + past participle. “Already” is a present perfect word."}, {"t": "mc", "q": "She ___ in Doha since 2020.", "o": ["lives", "is living", "has lived", "live"], "w": "“Since 2020” up to now: present perfect."}, {"t": "mc", "q": "Have you ever ___ to Turkey?", "o": ["go", "went", "been", "going"], "w": "Have you ever been to…? (been = past participle of be)"}, {"t": "mc", "q": "I think it ___ rain tomorrow.", "o": ["will", "is", "going", "does"], "w": "A prediction with I think: will + verb."}, {"t": "mc", "q": "Look at those dark clouds! It ___ rain.", "o": ["will", "is going to", "goes to", "rains"], "w": "A prediction from what we can see now: be going to."}, {"t": "mc", "q": "We ___ a meeting tomorrow at 10:00. It is in the calendar.", "o": ["are having", "had", "has", "have had"], "w": "A fixed plan for the future: present continuous."}, {"t": "fill", "q": "Write the past simple of “buy”.", "w": "Irregular verb: buy → bought."}, {"t": "fill", "q": "Write the past simple of “eat”.", "w": "Irregular verb: eat → ate."}, {"t": "fill", "q": "Write the past participle of “write” (I have ___ ).", "w": "write → wrote → written."}, {"t": "mc", "q": "Which tense do we usually use with “every day”?", "o": ["Present simple", "Past simple", "Present continuous", "Future"], "w": "Habits and routines: present simple."}, {"t": "sort", "q": "Sort each sentence by its tense.", "bins": ["Present simple", "Present continuous", "Past simple", "Future"], "items": ["I am eating.", "I ate.", "I eat every day.", "I will eat."], "w": "am eating = present continuous; ate = past simple; eat every day = present simple; will eat = future."}, {"t": "build", "q": "Put the words in order to make a question.", "words": ["Where", "did", "you", "go", "yesterday"], "end": "?", "w": "Question word + did + subject + base verb: Where did you go yesterday?"}, {"t": "mc", "q": "Which sentence is correct?", "o": ["He don’t work on Fridays.", "He doesn’t works on Fridays.", "He doesn’t work on Fridays.", "He not work on Fridays."], "w": "He + doesn’t + base verb (no -s)."}, {"t": "mc", "q": "While I ___, the phone rang.", "o": ["was cooking", "cooked", "am cooking", "cook"], "w": "While + past continuous for the longer action; past simple for the short action."}]}];
+const CONFIG = { EMAIL_TO: "mariaeftongga@gmail.com", MINUTES: 100 };
+const PARTS = [{"id": "A", "t": "Nouns", "s": "Session 1A", "c": "blue", "qs": [{"t": "mc", "q": "Which word is a proper noun?", "o": ["city", "Doha", "river", "country"], "w": "Proper nouns name one special person, place or thing and start with a capital letter."}, {"t": "mc", "q": "What is the plural of “box”?", "o": ["boxs", "boxes", "boxies", "box"], "w": "Nouns ending in -x, -s, -sh, -ch add -es: boxes."}, {"t": "mc", "q": "What is the plural of “baby”?", "o": ["babys", "babyes", "babies", "baby’s"], "w": "Consonant + y → change y to i and add -es: babies."}, {"t": "mc", "q": "What is the plural of “man”?", "o": ["mans", "men", "mens", "man’s"], "w": "Irregular plural: man → men."}, {"t": "mc", "q": "What is the plural of “tooth”?", "o": ["tooths", "teeths", "teeth", "toothes"], "w": "Irregular plural: tooth → teeth."}, {"t": "mc", "q": "Which noun is uncountable?", "o": ["chair", "water", "apple", "pen"], "w": "We cannot count water as 1, 2, 3. We say some water or a glass of water."}, {"t": "mc", "q": "I need some ___ about the course.", "o": ["information", "informations", "an information", "a information"], "w": "Information is uncountable: no -s and no a/an."}, {"t": "mc", "q": "This is my ___ car. (I have one sister.)", "o": ["sisters", "sister’s", "sisters’", "sister"], "w": "One owner: add ’s → my sister’s car."}, {"t": "mc", "q": "The ___ uniforms are blue. (There are many nurses.)", "o": ["nurse’s", "nurses", "nurses’", "nurse"], "w": "Many owners ending in s: add ’ after s → nurses’."}, {"t": "mc", "q": "a ___ of students", "o": ["herd", "class", "bunch", "flock"], "w": "Collective noun: a class of students. (a herd of cows, a bunch of flowers, a flock of birds)"}, {"t": "mc", "q": "What is the female word for “waiter”?", "o": ["waitress", "waiteress", "woman waiters", "waitor"], "w": "waiter → waitress."}, {"t": "fill", "q": "One child, two ___.", "w": "Irregular plural: child → children."}, {"t": "sort", "q": "Sort each noun. Is it countable or uncountable?", "bins": ["Countable", "Uncountable"], "items": ["bottle", "rice", "money", "coin", "milk", "egg"], "w": "Countable: bottle, coin, egg (we can say one, two, three). Uncountable: rice, money, milk."}, {"t": "mc", "q": "What is the plural of “mother-in-law”?", "o": ["mother-in-laws", "mothers-in-law", "mothers-in-laws", "mother-ins-law"], "w": "In compound nouns like this, the main noun takes the -s: mothers-in-law."}, {"t": "mc", "q": "What is the plural of “knife”?", "o": ["knifes", "knives", "knivs", "knife’s"], "w": "Many nouns ending in -fe or -f change to -ves: knife → knives."}, {"t": "mc", "q": "Which word is a collective noun?", "o": ["team", "player", "ball", "goal"], "w": "A collective noun names a group: a team (of players)."}, {"t": "fill", "q": "One mouse, two ___.", "w": "Irregular plural: mouse → mice."}]}, {"id": "B", "t": "Pronouns", "s": "Session 1B", "c": "lav", "qs": [{"t": "mc", "q": "___ is my teacher.", "o": ["She", "Her", "Hers", "Herself"], "w": "Subject pronoun before the verb: She is."}, {"t": "mc", "q": "Please help ___.", "o": ["we", "us", "our", "ours"], "w": "Object pronoun after a verb: help us."}, {"t": "mc", "q": "This book is ___.", "o": ["my", "me", "mine", "I"], "w": "Possessive pronoun with no noun after it: mine."}, {"t": "mc", "q": "Is this ___ phone?", "o": ["you", "yours", "your", "yourself"], "w": "Possessive adjective before a noun: your phone."}, {"t": "mc", "q": "They cleaned the room ___.", "o": ["theirselves", "themselves", "themself", "theirself"], "w": "Reflexive pronoun for they: themselves."}, {"t": "mc", "q": "I hurt ___ in the kitchen.", "o": ["me", "myself", "mine", "my"], "w": "The same person does and receives the action: myself."}, {"t": "mc", "q": "___ are my shoes. (They are here, near me.)", "o": ["This", "That", "These", "Those"], "w": "Plural and near: these."}, {"t": "mc", "q": "___ is that man? — He is my uncle.", "o": ["Who", "Whose", "Which", "What"], "w": "Who asks about a person."}, {"t": "mc", "q": "___ bag is this? — It’s Sara’s.", "o": ["Who", "Who’s", "Whose", "Which"], "w": "Whose asks about the owner. (Who’s = who is)"}, {"t": "mc", "q": "The man ___ works here is very kind.", "o": ["which", "who", "whose", "what"], "w": "Relative pronoun for people: who."}, {"t": "mc", "q": "Somebody ___ at the door.", "o": ["are", "is", "am", "be"], "w": "Somebody, everyone, nobody take a singular verb: is."}, {"t": "mc", "q": "Ali helps Omar, and Omar helps Ali. They help ___.", "o": ["themselves", "each other", "itself", "ourselves"], "w": "Two people doing the action to each other: each other."}, {"t": "fill", "q": "My brother and ___ went to the market. (I / me)", "w": "Test it alone: “I went to the market.” Subject pronoun: I."}, {"t": "sort", "q": "Sort each pronoun. Is it a subject pronoun or an object pronoun?", "bins": ["Subject", "Object"], "items": ["he", "them", "we", "her", "I", "us"], "w": "Subject: he, we, I (before the verb). Object: them, her, us (after the verb or a preposition)."}, {"t": "mc", "q": "This is ___ house. (It belongs to us.)", "o": ["us", "ours", "our", "we"], "w": "Possessive adjective before a noun: our house."}, {"t": "mc", "q": "The phone ___ I bought last week is very good.", "o": ["who", "which", "whose", "what"], "w": "Relative pronoun for things: which (or that)."}, {"t": "mc", "q": "Is this pen yours or ___? (It belongs to her.)", "o": ["her", "hers", "she", "herself"], "w": "Possessive pronoun with no noun after it: hers."}]}, {"id": "C", "t": "Adjectives", "s": "Session 2", "c": "green", "qs": [{"t": "mc", "q": "Doha is ___ than my home town.", "o": ["big", "bigger", "biggest", "more big"], "w": "Comparing two things: short adjective + -er + than. Big → bigger (double the g)."}, {"t": "mc", "q": "Today is the ___ day of the year.", "o": ["hot", "hotter", "hottest", "most hot"], "w": "Superlative: the + -est. Hot → hottest."}, {"t": "mc", "q": "My exam result was ___ than yours.", "o": ["gooder", "better", "best", "more good"], "w": "Irregular: good → better → best."}, {"t": "mc", "q": "She is the ___ student in the class.", "o": ["intelligentest", "more intelligent", "most intelligent", "intelligenter"], "w": "Long adjectives: the most + adjective."}, {"t": "mc", "q": "The film was very long. I was ___.", "o": ["boring", "bored", "bore", "boredly"], "w": "-ed adjectives describe how a person feels: bored."}, {"t": "mc", "q": "The film was very ___.", "o": ["bored", "boring", "bore", "boringly"], "w": "-ing adjectives describe the thing that causes the feeling: boring."}, {"t": "mc", "q": "She has a ___ bag.", "o": ["red big", "big red", "bigger red", "red bigger"], "w": "Order: size before colour → a big red bag."}, {"t": "mc", "q": "He bought a ___ car.", "o": ["white small beautiful", "small beautiful white", "beautiful small white", "white beautiful small"], "w": "Order: opinion → size → colour: beautiful small white."}, {"t": "mc", "q": "My bag is not as ___ as your bag.", "o": ["heavy", "heavier", "heaviest", "more heavy"], "w": "as + adjective + as uses the basic adjective: as heavy as."}, {"t": "mc", "q": "Which sentence is correct?", "o": ["He is a man tall.", "He is a tall man.", "He is tall a man.", "He tall is a man."], "w": "The adjective comes before the noun: a tall man."}, {"t": "mc", "q": "This is the ___ restaurant in town. The food is terrible.", "o": ["bad", "worse", "worst", "baddest"], "w": "Irregular: bad → worse → worst."}, {"t": "fill", "q": "Write the comparative form of “easy”.", "w": "Consonant + y → change y to i and add -er: easier."}, {"t": "fill", "q": "Write the superlative form of “far”.", "w": "Irregular: far → farther/further → farthest/furthest."}, {"t": "build", "q": "Put the words in order to make a sentence.", "words": ["My", "sister", "is", "older", "than", "me"], "end": ".", "w": "Subject + verb + comparative + than: My sister is older than me."}, {"t": "mc", "q": "The test was ___ than I expected.", "o": ["more easy", "easier", "easiest", "easy"], "w": "Adjective ending in -y: change y to i and add -er → easier."}, {"t": "mc", "q": "This box is ___ that one. (They are the same size.)", "o": ["bigger as", "as bigger as", "as big as", "the biggest"], "w": "Same size: as + adjective + as."}, {"t": "mc", "q": "We stayed in a ___ hotel.", "o": ["old lovely", "lovely old", "lovelier old", "old lovelier"], "w": "Order: opinion (lovely) before age (old)."}, {"t": "fill", "q": "Write the superlative form of “beautiful”.", "w": "Long adjectives: the most + adjective → the most beautiful."}]}, {"id": "D", "t": "Determiners", "s": "Session 3", "c": "peach", "qs": [{"t": "mc", "q": "I have ___ umbrella.", "o": ["a", "an", "the", "some"], "w": "Use an before a vowel sound: an umbrella."}, {"t": "mc", "q": "She is ___ engineer.", "o": ["a", "an", "the", "–"], "w": "Jobs take a/an; engineer starts with a vowel sound: an engineer."}, {"t": "mc", "q": "___ sun is very hot today.", "o": ["A", "An", "The", "Some"], "w": "There is only one sun: the sun."}, {"t": "mc", "q": "I like ___ music. (music in general)", "o": ["the", "a", "an", "– (no article)"], "w": "No article for things in general: I like music."}, {"t": "mc", "q": "Is there ___ milk in the fridge?", "o": ["some", "any", "many", "a"], "w": "Questions and negatives usually take any."}, {"t": "mc", "q": "I have ___ friends in Qatar.", "o": ["some", "any", "much", "a"], "w": "Positive sentences usually take some."}, {"t": "mc", "q": "How ___ water do you drink every day?", "o": ["many", "much", "few", "a lot"], "w": "Uncountable nouns: how much."}, {"t": "mc", "q": "How ___ brothers do you have?", "o": ["much", "many", "little", "a lot"], "w": "Countable plural nouns: how many."}, {"t": "mc", "q": "I have ___ time. Let’s have a coffee.", "o": ["a few", "a little", "many", "few"], "w": "Uncountable (time): a little."}, {"t": "mc", "q": "There are only ___ apples left.", "o": ["a little", "much", "a few", "any"], "w": "Countable plural (apples): a few."}, {"t": "mc", "q": "___ student has a book.", "o": ["All", "Every", "Both", "Many"], "w": "Every + singular noun: every student."}, {"t": "mc", "q": "___ of my parents work. (my mother and my father)", "o": ["Both", "Every", "Each", "Either"], "w": "Two people together, positive: both."}, {"t": "mc", "q": "Look at ___ bird in the sky! (It is far away.)", "o": ["this", "these", "that", "those"], "w": "Singular and far: that."}, {"t": "sort", "q": "Sort each phrase. Does it use “many” or “much”?", "bins": ["many", "much"], "items": ["___ chairs", "___ sugar", "___ people", "___ money"], "w": "many + countable plural (chairs, people); much + uncountable (sugar, money)."}, {"t": "mc", "q": "There isn’t ___ sugar left.", "o": ["some", "any", "many", "a"], "w": "Negative sentences usually take any."}, {"t": "mc", "q": "She plays ___ piano every evening.", "o": ["a", "an", "the", "– (no article)"], "w": "Musical instruments take the: play the piano."}, {"t": "mc", "q": "___ of the two answers is correct. (Not answer A, and not answer B.)", "o": ["Both", "Neither", "None", "Every"], "w": "Two things, zero of them: neither."}, {"t": "mc", "q": "Can I have ___ water, please?", "o": ["a", "an", "many", "some"], "w": "Offers and requests usually take some, even in questions."}]}, {"id": "E", "t": "Verbs and tenses", "s": "Sessions 4–5", "c": "pink", "qs": [{"t": "mc", "q": "She ___ to work every day.", "o": ["go", "goes", "going", "gone"], "w": "Present simple with he/she/it: add -s/-es → goes."}, {"t": "mc", "q": "They ___ like coffee.", "o": ["doesn’t", "don’t", "not", "isn’t"], "w": "Present simple negative with they: don’t + verb."}, {"t": "mc", "q": "___ he speak Arabic?", "o": ["Do", "Does", "Is", "Are"], "w": "Present simple question with he/she/it: Does + verb."}, {"t": "mc", "q": "Look! It ___.", "o": ["rains", "is raining", "rained", "rain"], "w": "Happening now: present continuous (am/is/are + -ing)."}, {"t": "mc", "q": "I ___ dinner now. I can’t talk.", "o": ["cook", "cooked", "am cooking", "cooks"], "w": "“Now”: present continuous."}, {"t": "mc", "q": "We ___ to Dubai last year.", "o": ["go", "went", "gone", "goes"], "w": "“Last year”: past simple. Go → went (irregular)."}, {"t": "mc", "q": "She ___ the email yesterday.", "o": ["write", "wrote", "written", "writes"], "w": "Past simple of write: wrote."}, {"t": "mc", "q": "I ___ him at the party yesterday.", "o": ["didn’t saw", "not saw", "didn’t see", "don’t see"], "w": "Past simple negative: didn’t + base verb (see)."}, {"t": "mc", "q": "Did you ___ the film last night?", "o": ["watched", "watch", "watching", "watches"], "w": "Past simple question: Did + base verb."}, {"t": "mc", "q": "I ___ TV when you called me.", "o": ["was watching", "watched", "am watching", "watch"], "w": "Past continuous for an action in progress when another action happened."}, {"t": "mc", "q": "I ___ my homework already.", "o": ["finished", "have finished", "has finished", "finishing"], "w": "Present perfect with I: have + past participle. “Already” is a present perfect word."}, {"t": "mc", "q": "She ___ in Doha since 2020.", "o": ["lives", "is living", "has lived", "live"], "w": "“Since 2020” up to now: present perfect."}, {"t": "mc", "q": "Have you ever ___ to Turkey?", "o": ["go", "went", "been", "going"], "w": "Have you ever been to…? (been = past participle of be)"}, {"t": "mc", "q": "I think it ___ rain tomorrow.", "o": ["will", "is", "going", "does"], "w": "A prediction with I think: will + verb."}, {"t": "mc", "q": "Look at those dark clouds! It ___ rain.", "o": ["will", "is going to", "goes to", "rains"], "w": "A prediction from what we can see now: be going to."}, {"t": "mc", "q": "We ___ a meeting tomorrow at 10:00. It is in the calendar.", "o": ["are having", "had", "has", "have had"], "w": "A fixed plan for the future: present continuous."}, {"t": "fill", "q": "Write the past simple of “buy”.", "w": "Irregular verb: buy → bought."}, {"t": "fill", "q": "Write the past simple of “eat”.", "w": "Irregular verb: eat → ate."}, {"t": "fill", "q": "Write the past participle of “write” (I have ___ ).", "w": "write → wrote → written."}, {"t": "mc", "q": "Which tense do we usually use with “every day”?", "o": ["Present simple", "Past simple", "Present continuous", "Future"], "w": "Habits and routines: present simple."}, {"t": "sort", "q": "Sort each sentence by its tense.", "bins": ["Present simple", "Present continuous", "Past simple", "Future"], "items": ["I am eating.", "I ate.", "I eat every day.", "I will eat."], "w": "am eating = present continuous; ate = past simple; eat every day = present simple; will eat = future."}, {"t": "build", "q": "Put the words in order to make a question.", "words": ["Where", "did", "you", "go", "yesterday"], "end": "?", "w": "Question word + did + subject + base verb: Where did you go yesterday?"}, {"t": "mc", "q": "Which sentence is correct?", "o": ["He don’t work on Fridays.", "He doesn’t works on Fridays.", "He doesn’t work on Fridays.", "He not work on Fridays."], "w": "He + doesn’t + base verb (no -s)."}, {"t": "mc", "q": "While I ___, the phone rang.", "o": ["was cooking", "cooked", "am cooking", "cook"], "w": "While + past continuous for the longer action; past simple for the short action."}, {"t": "mc", "q": "Where ___ you yesterday?", "o": ["was", "were", "did", "are"], "w": "Past of be with you: were."}, {"t": "mc", "q": "I ___ never been to Japan.", "o": ["has", "have", "had", "am"], "w": "Present perfect with I: have + been."}, {"t": "mc", "q": "She ___ her keys, so she can’t open the door.", "o": ["loses", "is losing", "has lost", "lose"], "w": "A past action with a result now: present perfect."}, {"t": "fill", "q": "Write the -ing form of “swim”.", "w": "Short verb, consonant-vowel-consonant: double the last letter → swimming."}, {"t": "mc", "q": "Next week we ___ visit my grandmother. We have already decided.", "o": ["will be", "are going to", "going to", "goes to"], "w": "A plan we have already decided: be going to."}, {"t": "mc", "q": "Which sentence is correct?", "o": ["Did she went home?", "Did she go home?", "Does she went home?", "She did went home?"], "w": "Did + base verb: Did she go home?"}]}];
 const WRITING = [{"q": "Write a sentence with a plural noun that ends in -es or is irregular (for example: boxes, buses, children, women).", "target": "Plural noun (-es or irregular)"}, {"q": "Write a sentence with an object pronoun: me, him, her, us or them.", "target": "Object pronoun"}, {"q": "Write a sentence that compares two things, using a comparative adjective (for example: bigger, more expensive).", "target": "Comparative adjective"}, {"q": "Write a sentence with “some” or “any”.", "target": "some / any"}, {"q": "Write a sentence about what you did yesterday. Use the past simple.", "target": "Past simple"}];
-const K = JSON.parse(decodeURIComponent(escape(atob("dBDIsIDIs0lI5FGZyVGdzVWeiACLi82ZiACLiU3b5JCIsICZpRmIgwiIlJXZodlIbBCLdNDIsADIsIDIsEzWgwCMgwSXi4WZ0RXaydnIbBCLdJSZ0FmIbBCLdJCdodWdvJmIbBCLwACLxACLwACLyACLyACLxACLwACLxACLyACLxACLxACLyACLxACLxACLxACLxACLdFDIsADIsEDIsAzWgwiMgwCMgwSMgwiMgwSMgwSMgwSMgwCMgwSMgwyMgwiMgwSMgwSMgwSXiUWbiACLi4WYoRnIgwiIyVGZs9mIgwiIzlmIgwiIyVGdzl2ciACLikXTisFIs0lI0NXZoRnc1ZmIgwiI0NXZoRnchZmIbBCLdJicll2chVmIbBCLyACLxACLwACLyACLxACLxACLxACLyACLxACLyACLxACLdFDIsADIsEDIsADIsEDIsAzWgwSXikkIbBCLxACLxACLxACLyACLwACLyACLxACLxACLyACLyACLxACLwACLxACLdBDIsEDIsADIsEDIsEDIsAzWgwSXi4WZyRGbph2YisFIsADIsEDIsIDIsEDIsADIsEDIsIDIsEDIsIDIsEDIsEzW".split("").reverse().join("")))));
-const SKEY = "egf-midterm-v1", AKEY = "egf-midterm-attempts";
+const K = JSON.parse(decodeURIComponent(escape(atob("dFDIsEDIs0lIn5Wat1Wa3NnIbBCLyACLxACLxACLwACLyACLdJSehRmclR3cllnIgwiIvdmIgwiI19WeiACLiQWakJCIsISZyVGaXJyWgwSXzACLwACLyACLxsFIsADIs0lIuVGd0lmc3JyWgwSXiUGdhJyWgwSXiQHanV3biJyWgwCMgwSMgwCMgwiMgwiMgwSMgwCMgwSMgwiMgwSMgwSMgwiMgwSMgwSMgwSMgwSMgwyMgwSMgwiMgwSMgwSXxACLwACLxACLwsFIsIDIsADIsEDIsIDIsEDIsEDIsEDIsADIsEDIsMDIsIDIsEDIsEDIs0lIsVnZpRXdhVmYgQ3cv1GIlhGdiACLiwWdmlGd1FWZiBCdz9WbisFIsEDIsIDIsEDIs0lIl1mIgwiIuFGa0JCIsIiclRGbvJCIsIycpJCIsIiclR3cpNnIgwiI51kIbBCLdJCdzVGa0JXdmJCIsICdzVGa0JXYmJyWgwSXiIXZpNXYlJyWgwiMgwSMgwCMgwiMgwSMgwSMgwSMgwiMgwSMgwiMgwSMgwSMgwSMgwiMgwSXxACLwACLxACLwACLxACLwsFIs0lIJJyWgwSMgwSMgwSMgwiMgwCMgwiMgwSMgwSMgwiMgwiMgwSMgwCMgwSXiU2Yp1mIbBCLwACLxACLxACLdBDIsEDIsADIsEDIsEDIsAzWgwSXi4WZyRGbph2YisFIsADIsEDIsIDIsEDIsADIsEDIsIDIsEDIsIDIsEDIsEzW".split("").reverse().join("")))));
+const SKEY = "egf-midterm-v2", AKEY = "egf-midterm-attempts";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -202,7 +304,8 @@ function rightAnswer(i){
 let tick;
 const left = () => CONFIG.MINUTES*60 - (now()-S.t0)/1000;
 function runClock(){ clearInterval(tick); if(S.phase!=="exam") return;
-  tick=setInterval(()=>{ const l=left(), c=$("#clock"); if(c){ c.textContent=mmss(l); c.classList.toggle("low", l<=600); }
+  tick=setInterval(()=>{ const l=left(); document.querySelectorAll(".clock").forEach(c=>{ c.textContent=mmss(l); if(c.classList.contains("pill")) c.classList.toggle("low", l<=600); });
+    const tb=$("#timer"); if(tb) tb.classList.toggle("low", l<=600);
     if(l<=0){ clearInterval(tick); finish(true); } },1000); }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden && S.phase==="exam"){ S.leaves++; saveNow(); } });
 
@@ -213,29 +316,38 @@ function viewStart(){
   const att = parseInt(store(AKEY)||"0",10);
   $("#app").innerHTML = `
   <header class="hero"><div class="wrap">
-    <div class="kicker" style="color:var(--bad)">Elevate with Ms. Maria · English Grammar Foundations</div>
-    <h1>Midterm Test · Sessions 1–5</h1>
-    <div class="chips">${PARTS.map(p=>`<span class="chip c-${p.c}">${p.id} · ${esc(p.t)}</span>`).join("")}<span class="chip c-soft">F · Write your own sentences</span></div>
+    <div class="kicker">Elevate with Ms. Maria · English Grammar Foundations</div>
+    <h1>Midterm Test<span>Sessions 1–5 · nouns, pronouns, adjectives, determiners, verbs and tenses</span></h1>
+    <div class="facts"><div class="fact"><b>${CONFIG.MINUTES}</b><span>minutes</span></div><div class="fact"><b>${TOTAL}</b><span>questions</span></div><div class="fact"><b>5</b><span>sentences</span></div><div class="fact"><b>${TOTAL+20}</b><span>marks</span></div><div class="fact"><b>6</b><span>parts</span></div></div>
   </div></header>
-  <main class="wrap">
-    <section class="panel">
-      <h2>The test</h2>
-      <div class="tbl"><table><thead><tr><th>Part</th><th>Topic</th><th>Questions</th><th>Marks</th></tr></thead><tbody>
-        ${PARTS.map(p=>`<tr><td><b>${p.id}</b></td><td>${esc(p.t)} <span style="color:var(--muted)">(${esc(p.s)})</span></td><td>${p.qs.length}</td><td>${p.qs.length}</td></tr>`).join("")}
-        <tr><td><b>F</b></td><td>Write your own sentences</td><td>5</td><td>20</td></tr>
-        <tr><td></td><td><b>Total</b></td><td><b>${TOTAL+5}</b></td><td><b>${TOTAL+20}</b></td></tr></tbody></table></div>
-      <ul class="rules">
-        <li>You have <b>${CONFIG.MINUTES} minutes</b>. The clock starts when you press Start and does not stop. When time is up, the test is sent automatically.</li>
-        <li>Work alone, without notes or a translator.</li>
-        <li>You can move between parts and change your answers until you press <b>Finish</b>.</li>
-        <li>Parts A to E are marked by the computer. Part F is marked by Ms. Maria.</li>
-        <li>At the end you will see your score and the answer key. Your result is also sent to Ms. Maria. <b>Take a screenshot of your score.</b></li>
-      </ul>
+  <main class="wrap startgrid">
+    <div style="display:grid;gap:20px;min-width:0">
+      <section class="card" aria-labelledby="hp">
+        <h2 id="hp">What is in the test</h2>
+        <div class="partcards">
+          ${PARTS.map(p=>`<div class="pcard p${p.id}"><span class="L">${p.id}</span><b>${esc(p.t)}</b><span class="s">${esc(p.s)}</span><span class="m">${p.qs.length} questions</span></div>`).join("")}
+          <div class="pcard pF"><span class="L">F</span><b>Your own sentences</b><span class="s">Marked by Ms. Maria</span><span class="m">5 sentences · 20 marks</span></div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="hh">
+        <h2 id="hh">How it works</h2>
+        <ol class="steps">
+          <li><span>You have <b>${CONFIG.MINUTES} minutes</b>. The clock starts when you press Start and does not stop. When time is up, your test is sent automatically.</span></li>
+          <li><span>Move between the parts in any order and change your answers until you press <b>Finish</b>. Your answers are saved if the page closes.</span></li>
+          <li><span>Parts A to E are marked straight away. Part F is marked by Ms. Maria.</span></li>
+          <li><span>At the end you see your score and the answer key, and your result is sent to Ms. Maria.</span></li>
+        </ol>
+        <p class="note">Work alone, without notes or a translator. <b>Take a screenshot of your score</b> at the end.</p>
+      </section>
+    </div>
+    <aside class="card signin" aria-labelledby="hs">
+      <h2 id="hs">Ready to start?</h2>
       <label class="f" for="nm">Your full name<input class="txt" id="nm" autocomplete="name" placeholder="e.g. Ana Santos" value="${esc(S.name)}"></label>
       <label class="f" for="em">Your email<input class="txt" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="e.g. ana.santos@gmail.com" value="${esc(S.email)}"></label>
       <div class="err" id="err" role="alert"></div>
-      <div class="btns"><button class="btn" id="go" type="button">Start the midterm</button>${att?`<span style="color:var(--muted);font-size:.85rem">Attempts on this device: ${att}</span>`:""}</div>
-    </section>
+      <button class="btn block" id="go" type="button">Start the midterm</button>
+      ${att?`<p class="small" style="text-align:center">Attempts on this device: ${att}</p>`:""}
+    </aside>
   </main>
   <footer>Elevate with Ms. Maria · English Grammar Foundations · Midterm</footer>`;
   const go = () => {
@@ -245,46 +357,62 @@ function viewStart(){
     const att=parseInt(store(AKEY)||"0",10)+1; store(AKEY,String(att));
     S=FRESH(); S.name=n; S.email=em; S.attempt=att; initPerms(); S.phase="exam"; S.t0=now(); saveNow(); render(); window.scrollTo(0,0);
   };
-  $("#go").onclick=go; $("#em").addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+  $("#go").onclick=go; $("#nm").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#em").focus(); }); $("#em").addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
 }
 
 function partDone(pi){ return pi<PARTS.length ? PARTS[pi].qs.every(q=>answered(q.n-1)) : S.w.every(x=>x.trim()); }
 function countDone(){ return QS.filter((_,i)=>answered(i)).length + S.w.filter(x=>x.trim()).length; }
+function partCount(pi){ return pi<PARTS.length ? [PARTS[pi].qs.filter(q=>answered(q.n-1)).length, PARTS[pi].qs.length] : [S.w.filter(x=>x.trim()).length, 5]; }
+const PNAME = pi => pi<PARTS.length ? PARTS[pi].t : "Your own sentences";
 
 function viewExam(){
   $("#app").innerHTML = `
-  <div class="top"><div class="wrap">
-    <div class="row"><b>Midterm · ${esc(S.name)}</b><span class="clock" id="clock" title="Time left">${mmss(left())}</span></div>
+  <div class="mtop"><div class="wrap">
+    <div class="row"><b>${esc(S.name)}</b><span class="pill clock" title="Time left">${mmss(left())}</span></div>
     <nav class="tabs" id="tabs" aria-label="Parts"></nav>
   </div></div>
-  <main class="wrap" id="paper"></main>
-  <div class="bar"><div class="wrap">
-    <div class="prog"><span><b id="pn">0</b> of ${TOTAL+5} answered</span><div class="track" aria-hidden="true"><i id="pf"></i></div></div>
-    <button class="btn sm" id="fin" type="button">Finish</button>
+  <div class="wrap examgrid">
+    <aside class="side" aria-label="Test panel">
+      <div class="card">
+        <div class="timer" id="timer"><span class="small">Time left</span><span class="clock">${mmss(left())}</span></div>
+        <div class="plist" id="plist"></div>
+        <div class="overall"><span><b class="pn">0</b> of ${TOTAL+5} answered</span><div class="track"><i class="pf"></i></div></div>
+        <button class="btn block" type="button" data-fin>Finish the test</button>
+      </div>
+      <p class="small" style="text-align:center">${esc(S.name)}</p>
+    </aside>
+    <main class="paper" id="paper"></main>
+  </div>
+  <div class="mbar"><div class="wrap">
+    <div class="overall"><span><b class="pn">0</b> of ${TOTAL+5} answered</span><div class="track"><i class="pf"></i></div></div>
+    <button class="btn sm" type="button" data-fin>Finish</button>
   </div></div>`;
-  $("#fin").onclick = askFinish;
+  document.querySelectorAll("[data-fin]").forEach(b=>b.onclick=askFinish);
   drawTabs(); drawPart(); updateProg();
 }
+function goPart(pi){ S.tab=pi; save(); drawTabs(); drawPart(); window.scrollTo(0,0); }
 function drawTabs(){
-  const t=$("#tabs"); t.innerHTML="";
-  TABS.forEach((id,pi)=>{ const b=document.createElement("button"); b.type="button";
-    const n = pi<PARTS.length ? PARTS[pi].qs.filter(q=>answered(q.n-1)).length : S.w.filter(x=>x.trim()).length;
-    const m = pi<PARTS.length ? PARTS[pi].qs.length : 5;
-    b.className=(pi===S.tab?"on ":"")+(n===m?"full":""); b.textContent=`${id} · ${n}/${m}`;
-    b.setAttribute("aria-label",`Part ${id}, ${n} of ${m} answered`);
-    b.onclick=()=>{ S.tab=pi; save(); drawTabs(); drawPart(); window.scrollTo(0,0); }; t.append(b); });
+  const t=$("#tabs"), pl=$("#plist"); t.innerHTML=""; pl.innerHTML="";
+  TABS.forEach((id,pi)=>{ const [n,m]=partCount(pi);
+    const b=document.createElement("button"); b.type="button"; b.className=`p${id} `+(pi===S.tab?"on ":"")+(n===m?"full":""); b.textContent=`${id} · ${n}/${m}`;
+    b.setAttribute("aria-label",`Part ${id}, ${n} of ${m} answered`); if(pi===S.tab) b.setAttribute("aria-current","step"); b.onclick=()=>goPart(pi); t.append(b);
+    const r=document.createElement("button"); r.type="button"; r.className=`pl p${id} `+(pi===S.tab?"on":""); if(pi===S.tab) r.setAttribute("aria-current","step");
+    r.innerHTML=`<span class="L">${n===m?"✓":id}</span><span class="t">${esc(PNAME(pi))}</span><span class="c">${n}/${m}</span><span class="bar"><i style="width:${n/m*100}%"></i></span>`;
+    r.onclick=()=>goPart(pi); pl.append(r); });
+  const on=t.querySelector(".on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
 }
-function updateProg(){ const n=countDone(); $("#pn").textContent=n; $("#pf").style.width=(n/(TOTAL+5)*100)+"%"; }
-function changed(){ save(); drawTabs(); updateProg(); }
+function updateProg(){ const n=countDone(); document.querySelectorAll(".pn").forEach(e=>e.textContent=n); document.querySelectorAll(".pf").forEach(e=>e.style.width=(n/(TOTAL+5)*100)+"%"); }
+function changed(){ save(); drawTabs(); updateProg(); document.querySelectorAll(".qc[id^='q']").forEach(c=>{ const i=+c.id.slice(1)-1; c.classList.toggle("done", answered(i)); }); }
 
 const TYPE_HINT = {mc:"Choose one answer.", fill:"Type your answer.", sort:"Choose a group for each item.", build:"Tap the words in the right order."};
 function drawPart(){
   const paper=$("#paper"), pi=S.tab;
   if(pi===PARTS.length){ drawWriting(paper); return; }
   const p=PARTS[pi];
-  paper.innerHTML = `<header class="parthead c-${p.c}"><span class="kicker">Part ${p.id} · ${esc(p.s)}</span><h2>${esc(p.t)}</h2><p style="font-size:.9rem">Questions ${p.qs[0].n}–${p.qs[p.qs.length-1].n}. Answer every question.</p></header>`;
-  p.qs.forEach(q=>{ const i=q.n-1, card=document.createElement("article"); card.className="qc"; card.id="q"+q.n;
-    card.innerHTML=`<div class="qn"><b>${q.n}.</b><span>${esc(q.q)}</span></div><p style="font-size:.8rem;color:var(--muted)">${TYPE_HINT[q.t]}</p><div class="ans"></div>`;
+  paper.className="paper p"+p.id;
+  paper.innerHTML = `<header class="parthead"><span class="kicker">Part ${p.id} of F · ${esc(p.s)}</span><h2>${esc(p.t)}</h2><p>Questions ${p.qs[0].n}–${p.qs[p.qs.length-1].n} · ${p.qs.length} marks. Answer every question.</p></header>`;
+  p.qs.forEach(q=>{ const i=q.n-1, card=document.createElement("article"); card.className="qc"+(answered(i)?" done":""); card.id="q"+q.n;
+    card.innerHTML=`<div class="qn"><span class="num">${q.n}</span><span class="txt">${esc(q.q)}</span></div><p class="qhint">${TYPE_HINT[q.t]}</p><div class="ans"></div>`;
     const ans=card.querySelector(".ans");
     if(q.t==="mc"){ ans.className="opts"; ans.setAttribute("role","radiogroup"); ans.setAttribute("aria-label",`Question ${q.n}`);
       S.perm[i].forEach((oi,pos)=>{ const b=document.createElement("button"); b.type="button"; b.className="opt"; b.setAttribute("role","radio"); b.setAttribute("aria-checked",S.a[i]===oi);
@@ -293,7 +421,7 @@ function drawPart(){
         ans.append(b); }); }
     if(q.t==="fill"){ ans.innerHTML=`<input class="txt fillin" id="f${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer to question ${q.n}" value="${esc(S.a[i]||"")}">`;
       const inp=ans.querySelector("input"); inp.oninput=()=>{ const v=inp.value.trim(); if(v) S.a[i]=v; else delete S.a[i]; changed(); }; }
-    if(q.t==="sort"){ if(!Array.isArray(S.a[i])) S.a[i]=q.items.map(()=>null); ans.style.display="grid"; ans.style.gap="6px";
+    if(q.t==="sort"){ if(!Array.isArray(S.a[i])) S.a[i]=q.items.map(()=>null); ans.classList.add("sortlist");
       q.items.forEach((it,j)=>{ const r=document.createElement("div"); r.className="srow";
         r.innerHTML=`<span>${esc(it)}</span><div class="seg" role="group" aria-label="${esc(it)}">${q.bins.map((bn,bi)=>`<button type="button" data-b="${bi}" aria-pressed="${S.a[i][j]===bi}">${esc(bn)}</button>`).join("")}</div>`;
         r.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ S.a[i][j]=+b.dataset.b; r.querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x===b)); changed(); });
@@ -301,29 +429,30 @@ function drawPart(){
     if(q.t==="build"){ if(!Array.isArray(S.a[i])) S.a[i]=[]; drawBuild(ans,q,i); }
     paper.append(card); });
   const nav=document.createElement("div"); nav.className="nextp";
-  nav.innerHTML=`${pi>0?`<button class="btn ghost" type="button" id="pp">← Part ${TABS[pi-1]}</button>`:"<span></span>"}<button class="btn" type="button" id="np">Part ${TABS[pi+1]} →</button>`;
+  nav.innerHTML=`${pi>0?`<button class="btn ghost" type="button" id="pp">← Part ${TABS[pi-1]}</button>`:"<span></span>"}<button class="btn" type="button" id="np">Next: Part ${TABS[pi+1]} →</button>`;
   paper.append(nav);
-  const pp=$("#pp"); if(pp) pp.onclick=()=>{ S.tab--; save(); drawTabs(); drawPart(); window.scrollTo(0,0); };
-  $("#np").onclick=()=>{ S.tab++; save(); drawTabs(); drawPart(); window.scrollTo(0,0); };
+  const pp=$("#pp"); if(pp) pp.onclick=()=>goPart(S.tab-1);
+  $("#np").onclick=()=>goPart(S.tab+1);
 }
 function drawBuild(ans,q,i){
   const used=new Set(S.a[i]);
   ans.innerHTML=`<div class="line" aria-label="Your sentence">${S.a[i].map((t,k)=>`<button type="button" class="tile" data-k="${k}">${esc(q.words[t])}</button>`).join("")}${S.a[i].length===q.words.length?`<span class="endmark">${esc(q.end)}</span>`:""}</div>
-    <div class="bank" style="margin-top:8px">${S.tiles[i].map(t=>`<button type="button" class="tile ${used.has(t)?"used":""}" data-t="${t}" ${used.has(t)?"disabled":""}>${esc(q.words[t])}</button>`).join("")}</div>
+    <div class="bank">${S.tiles[i].map(t=>`<button type="button" class="tile ${used.has(t)?"used":""}" data-t="${t}" ${used.has(t)?"disabled":""}>${esc(q.words[t])}</button>`).join("")}</div>
     <div class="btns" style="margin-top:8px"><button type="button" class="btn ghost sm" data-clear>Clear</button></div>`;
   ans.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ S.a[i].push(+b.dataset.t); drawBuild(ans,q,i); changed(); });
   ans.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ S.a[i].splice(+b.dataset.k,1); drawBuild(ans,q,i); changed(); });
   ans.querySelector("[data-clear]").onclick=()=>{ S.a[i]=[]; drawBuild(ans,q,i); changed(); };
 }
 function drawWriting(paper){
-  paper.innerHTML = `<header class="parthead c-soft"><span class="kicker">Part F · Sessions 1–5</span><h2>Write your own sentences</h2>
-    <p style="font-size:.9rem">Write one complete sentence for each. Start with a capital letter and end with a full stop. Ms. Maria marks this part (4 marks each).</p></header>`;
+  paper.className="paper pF";
+  paper.innerHTML = `<header class="parthead"><span class="kicker">Part F of F · Sessions 1–5</span><h2>Write your own sentences</h2>
+    <p>Write one complete sentence for each. Start with a capital letter and end with a full stop. Ms. Maria marks this part: 4 marks each, 20 in total.</p></header>`;
   WRITING.forEach((w,j)=>{ const c=document.createElement("article"); c.className="qc";
-    c.innerHTML=`<div class="qn"><b>F${j+1}.</b><span>${esc(w.q)}</span></div><textarea id="w${j}" aria-label="Sentence F${j+1}">${esc(S.w[j])}</textarea>`;
+    c.innerHTML=`<div class="qn"><span class="num">F${j+1}</span><span class="txt">${esc(w.q)}</span></div><div class="ans"><textarea id="w${j}" aria-label="Sentence F${j+1}">${esc(S.w[j])}</textarea></div>`;
     c.querySelector("textarea").oninput=e=>{ S.w[j]=e.target.value; changed(); }; paper.append(c); });
   const nav=document.createElement("div"); nav.className="nextp";
   nav.innerHTML=`<button class="btn ghost" type="button" id="pp">← Part E</button><button class="btn" type="button" id="fin2">Finish the test</button>`;
-  paper.append(nav); $("#pp").onclick=()=>{ S.tab--; save(); drawTabs(); drawPart(); window.scrollTo(0,0); }; $("#fin2").onclick=askFinish;
+  paper.append(nav); $("#pp").onclick=()=>goPart(S.tab-1); $("#fin2").onclick=askFinish;
 }
 function askFinish(){
   const un=QS.map((_,i)=>i).filter(i=>!answered(i)).map(i=>i+1), wm=S.w.map((x,j)=>x.trim()?null:"F"+(j+1)).filter(Boolean), miss=un.map(String).concat(wm);
@@ -369,46 +498,53 @@ function setMail(m){
 function band(p){ return p>=85?["Excellent","var(--ok)"]:p>=70?["Good","var(--ok)"]:p>=50?["Fair: review the weaker parts","#A14A0B"]:["Needs more practice","var(--bad)"]; }
 
 function viewDone(){
-  const r=S.result, pct=Math.round(r.got/r.max*100), [bl,bc]=band(pct);
+  const r=S.result, pct=Math.round(r.got/r.max*100), [bl,bc]=band(pct), C=2*Math.PI*78;
   const when=new Date(S.tEnd).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const wrongN = r.max - r.got;
   $("#app").innerHTML = `
-  <header class="hero"><div class="wrap"><div class="kicker" style="color:var(--bad)">English Grammar Foundations · Midterm result</div><h1>${esc(S.name)}</h1><p style="color:var(--muted)">${esc(S.email)}</p></div></header>
-  <main class="wrap">
-    <section class="result">
-      <div class="kicker" style="color:var(--ok)">Parts A–E</div>
-      <div class="score">${r.got} / ${r.max}</div>
-      <div style="font-weight:700;font-size:1.2rem">${pct}%</div>
-      <div class="band" style="color:${bc}">${bl}</div>
-      <div class="meta"><span>Finished ${esc(when)}</span><span>Attempt ${S.attempt}</span><span>Time used ${mmss(r.used)}${r.auto?" (time ran out)":""}</span><span>Unanswered ${r.unanswered}</span><span>Left the page ${S.leaves}×</span></div>
-      <div class="meta"><span>Part F (20 marks) will be marked by Ms. Maria.</span></div>
+  <main class="wrap resgrid">
+    <p class="shotnote noprint">📸 <b>Take a screenshot of this card</b> and send it to Ms. Maria.</p>
+    <section class="card shotcard" aria-label="Your result">
+      <div class="sc-head">
+        <span class="kicker">Elevate with Ms. Maria · Grammar Foundations Midterm</span>
+        <h1>${esc(S.name)}</h1>
+        <p class="small">${esc(S.email)}</p>
+      </div>
+      <div class="sc-body">
+        <div class="ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="bg" cx="90" cy="90" r="78"/><circle class="fg" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-r.got/r.max)}" style="stroke:${bc}"/></svg>
+          <div class="mid"><b>${r.got}<small>/${r.max}</small></b><span>${pct}%</span></div></div>
+        <div class="sc-parts">
+          ${r.by.map(b=>`<div class="sp p${b.id}"><span class="L">${b.id}</span><span class="t">${esc(b.t)}</span><b class="v">${b.got}/${b.max}</b><span class="track"><i style="width:${b.got/b.max*100}%"></i></span></div>`).join("")}
+          <div class="sp pF"><span class="L">F</span><span class="t">Own sentences</span><b class="v">__/20</b><span class="note2">Marked by Ms. Maria</span></div>
+        </div>
+      </div>
+      <div class="sc-foot">
+        <span class="band" style="color:${bc}">${bl}</span>
+        <span class="small">${esc(when)} · Attempt ${S.attempt} · Time ${mmss(r.used)}${r.auto?" (time ran out)":""} · Unanswered ${r.unanswered}</span>
+      </div>
     </section>
-    <div class="shot">Take a screenshot of your score now.</div>
-    <p class="mailst" id="mailst" role="status"></p>
-    <section class="panel">
-      <h2>Score by part</h2>
-      <div class="tbl"><table><thead><tr><th>Part</th><th>Topic</th><th>Score</th></tr></thead><tbody>
-        ${r.by.map(b=>`<tr><td><b>${b.id}</b></td><td>${esc(b.t)}</td><td>${b.got} / ${b.max}</td></tr>`).join("")}
-        <tr><td><b>F</b></td><td>Write your own sentences</td><td>Marked by Ms. Maria</td></tr></tbody></table></div>
-      <div class="btns noprint">${CAN_PRINT?`<button class="btn" type="button" id="pdf">Save as PDF</button>`:""}<button class="btn ghost" type="button" id="again">Start a new attempt</button></div>
-      <div id="cfa" class="noprint"></div>
+    <section class="card noprint">
+      <p class="mailst" id="mailst" role="status"></p>
+      <div class="btns">${CAN_PRINT?`<button class="btn" type="button" id="pdf">Save as PDF</button>`:""}<button class="btn ghost" type="button" id="again">Start a new attempt</button></div>
+      <div id="cfa"></div>
     </section>
-    <section class="panel">
-      <h2>Answer key</h2>
-      <p style="font-size:.9rem;color:var(--muted)">Green = correct. Red = check the correct answer and the reason.</p>
-      ${PARTS.map((p,pi)=>`<h3 style="font-size:1.05rem;margin-top:6px">Part ${p.id} · ${esc(p.t)}</h3><div class="key">${p.qs.map(q=>{ const i=q.n-1, ok=correct(i);
+    <section class="card" id="keycard" aria-labelledby="hk">
+      <div class="keyhead"><h2 id="hk">Answer key</h2>${wrongN?`<label class="toggle noprint"><input type="checkbox" id="onlyx"> Show only my mistakes (${wrongN})</label>`:`<span class="small">All correct. Well done!</span>`}</div>
+      ${PARTS.map((p,pi)=>{ const b=r.by[pi]; return `<details class="kp p${p.id}" ${b.got<b.max?"open":""}><summary>Part ${p.id} · ${esc(p.t)}<span class="v">${b.got}/${b.max}</span></summary><div class="key">${p.qs.map(q=>{ const i=q.n-1, ok=correct(i);
         return `<div class="krow ${ok?"":"x"}"><div class="h"><b>${q.n}.</b><span>${esc(q.q)}</span><span class="mark">${ok?"✓":"✗"}</span></div>
-          <div class="ya">Your answer: ${esc(yourAnswer(i))}</div>${ok?"":`<div class="ca">Correct answer: ${esc(rightAnswer(i))}</div>`}<div class="why">${esc(q.w)}</div></div>`; }).join("")}</div>`).join("")}
-      <h3 style="font-size:1.05rem;margin-top:6px">Part F · Your sentences</h3>
-      ${WRITING.map((w,j)=>`<div class="wr"><b>F${j+1}. ${esc(w.target)}</b><span>${esc(S.w[j].trim()||"(no answer)")}</span></div>`).join("")}
+          <div class="ya">Your answer: ${esc(yourAnswer(i))}</div>${ok?"":`<div class="ca">Correct answer: ${esc(rightAnswer(i))}</div>`}<div class="why">${esc(q.w)}</div></div>`; }).join("")}</div></details>`; }).join("")}
+      <details class="kp pF" open><summary>Part F · Your sentences<span class="v">by Ms. Maria</span></summary><div class="key">${WRITING.map((w,j)=>`<div class="wr"><b>F${j+1}. ${esc(w.target)}</b><span>${esc(S.w[j].trim()||"(no answer)")}</span></div>`).join("")}</div></details>
     </section>
   </main>
   <footer>Elevate with Ms. Maria · English Grammar Foundations · Midterm</footer>`;
   setMail($("#mailst"));
+  const ox=$("#onlyx"); if(ox) ox.onchange=()=>{ $("#keycard").classList.toggle("onlywrong", ox.checked); if(ox.checked) document.querySelectorAll("details.kp").forEach(d=>{ if(d.querySelector(".krow.x")) d.open=true; }); };
   const pdf=$("#pdf"); if(pdf) pdf.onclick=()=>window.print();
   $("#again").onclick=()=>{ $("#cfa").innerHTML=`<div class="confirm"><span>This clears this result from this device and starts a new attempt. Ms. Maria receives every attempt. Take your screenshot first.</span>
     <div class="btns"><button class="btn sm" type="button" id="ya">Start a new attempt</button><button class="btn sm ghost" type="button" id="na">Keep my result</button></div></div>`;
-    $("#ya").onclick=()=>{ const n=S.name, e=S.email; S=FRESH(); S.name=n; S.email=e; saveNow(); render(); }; $("#na").onclick=()=>$("#cfa").innerHTML=""; };
+    $("#ya").onclick=()=>{ const n=S.name, e=S.email; S=FRESH(); S.name=n; S.email=e; saveNow(); render(); window.scrollTo(0,0); }; $("#na").onclick=()=>$("#cfa").innerHTML=""; };
 }
+window.addEventListener("beforeprint",()=>document.querySelectorAll("details.kp").forEach(d=>d.open=true));
 
 /* boot */
 try{
